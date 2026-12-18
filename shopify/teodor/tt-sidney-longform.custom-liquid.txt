@@ -9,7 +9,7 @@
 </div>
 </section>
 <section class="tts-hero2">
-<picture><source media="(max-width:749px)" srcset="{{ 'sidney-01b-hero-mobile.jpg' | file_url }}"><img class="tts-hero2__img" src="{{ 'sidney-01-hero.jpg' | file_url }}" alt="Man walking on a cobbled street wearing the Sidney sling bag"></picture>
+<picture><source media="(max-width:749px)" srcset="{{ 'sidney-r-01b-hero-mobile.jpg' | file_url }}"><img class="tts-hero2__img" src="{{ 'sidney-r-01-hero.jpg' | file_url }}" alt="Man walking down a city street wearing the Sidney sling bag"></picture>
 <div class="tts-hero2__text">
 <p class="tts-eyebrow tts-eyebrow--light">The Sidney</p>
 <h2>Phone. Wallet. Keys.<br>Hands free.</h2>
@@ -109,9 +109,9 @@
 <p class="tts-eyebrow">A day with the Sidney</p>
 <h2 class="tts-h2">From the first coffee to the last train.</h2>
 <div class="tts-trio">
-<figure><img src="{{ 'sidney-09-cafe.jpg' | file_url }}" alt="Man taking his phone out of the Sidney at a café" loading="lazy"><figcaption>Morning coffee, phone in reach</figcaption></figure>
-<figure><img src="{{ 'sidney-10-station.jpg' | file_url }}" alt="Man at a train station with the Sidney and his passport" loading="lazy"><figcaption>Passport and ticket, no digging</figcaption></figure>
-<figure><img src="{{ 'sidney-11-dog.jpg' | file_url }}" alt="Man walking his dog wearing the Sidney" loading="lazy"><figcaption>Both hands for the dog</figcaption></figure>
+<figure><img src="{{ 'sidney-r-09-cafe.jpg' | file_url }}" alt="Man taking his wallet out of the Sidney at a café" loading="lazy"><figcaption>Morning coffee, phone in reach</figcaption></figure>
+<figure><img src="{{ 'sidney-r-10-station.jpg' | file_url }}" alt="Man at a train station with the Sidney and his suitcase" loading="lazy"><figcaption>Passport and ticket, no digging</figcaption></figure>
+<figure><img src="{{ 'sidney-r-11-dog.jpg' | file_url }}" alt="Man walking his dog wearing the Sidney" loading="lazy"><figcaption>Both hands for the dog</figcaption></figure>
 </div>
 </div>
 </section>
@@ -219,7 +219,7 @@ endif
 </div>
 </div>
 </section>
-<section class="tts-cta" style="background-image:url('{{ 'sidney-11-dog.jpg' | file_url }}')">
+<section class="tts-cta" style="background-image:url('{{ 'sidney-r-11-dog.jpg' | file_url }}');background-position:center 40%">
 <div class="tts-hero__shade"></div>
 <div class="tts-wrap tts-cta__inner">
 <h2>Empty pockets. Hands free.</h2>
