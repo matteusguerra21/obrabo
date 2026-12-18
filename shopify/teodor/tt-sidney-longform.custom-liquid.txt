@@ -1,0 +1,349 @@
+<style>
+.tts{--tt-ink:#1F1E1B;--tt-cream:#EFE9DD;--tt-paper:#F7F3EC;--tt-saddle:#8B5A2B;--tt-green:#2F3A2E;--tt-line:#DCD3C4;color:var(--tt-ink);font-size:16px;line-height:1.6}
+.tts *{box-sizing:border-box}
+.tts img{display:block;max-width:100%;height:auto}
+.tts-wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.tts-narrow{max-width:860px}
+.tts-sec{padding:72px 0}
+.tts-sec--alt{background:var(--tt-paper)}
+.tts-sec--dark{background:var(--tt-green);color:var(--tt-cream)}
+.tts-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tt-saddle);font-weight:700;margin:0 0 10px}
+.tts-eyebrow--light{color:#D9B98C}
+.tts-h2,.tts h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 22px;letter-spacing:-.01em}
+.tts-h3{font-family:Georgia,serif;font-weight:400;font-size:26px;margin:0 0 14px}
+.tts p{margin:0 0 14px}
+.tts-note{font-size:14px;opacity:.75;font-style:italic}
+/* specs strip */
+.tts-specs{background:var(--tt-ink);color:var(--tt-cream);padding:26px 0}
+.tts-specs__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.tts-specs__grid>div{display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(239,233,221,.18)}
+.tts-specs__grid>div:first-child{border-left:0}
+.tts-k{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#D9B98C}
+.tts-specs strong{font-family:Georgia,serif;font-weight:400;font-size:22px}
+.tts-specs small{font-size:12px;opacity:.7}
+/* hero + cta */
+.tts-hero,.tts-cta{position:relative;background-size:cover;background-position:center;color:#fff;min-height:560px;display:flex;align-items:center}
+.tts-hero__shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,18,15,0) 30%,rgba(20,18,15,.72) 75%)}
+.tts-hero__inner{position:relative;width:100%;display:flex;flex-direction:column;align-items:flex-end;text-align:left}
+.tts-hero__inner>*{max-width:460px;width:100%}
+.tts-hero h2,.tts-cta h2{font-size:clamp(34px,5vw,56px);text-shadow:0 2px 14px rgba(0,0,0,.35);margin-bottom:16px}
+.tts-hero p{text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.tts-cta{min-height:440px}
+.tts-cta .tts-hero__shade{background:rgba(20,18,15,.55)}
+.tts-cta__inner{position:relative;text-align:center}
+.tts-btn{display:inline-block;background:var(--tt-saddle);color:#FFF8EE;text-decoration:none;padding:16px 38px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:14px;border-radius:2px;margin-top:8px}
+.tts-btn:hover{background:#74491f}
+/* cards */
+.tts-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.tts-card{background:#fff;border:1px solid var(--tt-line);padding:26px 24px}
+.tts-card h3{font-size:15px;text-transform:uppercase;letter-spacing:.08em;margin:8px 0 8px}
+.tts-card p{font-size:15px;margin:0;opacity:.85}
+.tts-num{font-family:Georgia,serif;color:var(--tt-saddle);font-size:20px}
+/* split */
+.tts-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.tts-split--gap{margin-top:36px}
+.tts-split--rev>:first-child{order:2}
+.tts-img{width:100%;aspect-ratio:1/1;object-fit:cover}
+/* annotated */
+.tts-anno{position:relative}
+.tts-dot{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--tt-saddle);color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 5px rgba(139,90,43,.25)}
+.tts-list{counter-reset:n;list-style:none;padding:0;margin:0}
+.tts-list li{counter-increment:n;position:relative;padding:0 0 14px 44px}
+.tts-list li:before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--tt-saddle);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+/* ticks */
+.tts-ticks{list-style:none;padding:0;margin:0 0 16px}
+.tts-ticks li{position:relative;padding:6px 0 6px 30px;border-bottom:1px solid var(--tt-line)}
+.tts-ticks li:before{content:"✓";position:absolute;left:4px;top:6px;color:var(--tt-saddle);font-weight:700}
+.tts-ticks--light li{border-color:rgba(239,233,221,.18)}
+.tts-ticks--light li:before{color:#D9B98C}
+/* trio + quad */
+.tts-trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.tts-trio img{aspect-ratio:4/5;object-fit:cover;width:100%}
+.tts figure{margin:0}
+.tts figcaption{font-size:14px;padding-top:10px}
+.tts-quad{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.tts-quad img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.tts-quad figcaption strong{display:block;text-transform:uppercase;letter-spacing:.06em;font-size:13px}
+/* table */
+.tts-table-wrap{overflow-x:auto;margin-top:20px}
+.tts-table{width:100%;border-collapse:collapse;background:#fff;font-size:15px}
+.tts-table th,.tts-table td{padding:14px 12px;border-bottom:1px solid var(--tt-line);text-align:center}
+.tts-table td:first-child,.tts-table th:first-child{text-align:left}
+.tts-table th{font-size:12px;text-transform:uppercase;letter-spacing:.1em}
+.tts-table .tts-us{background:var(--tt-green);color:var(--tt-cream);font-weight:700}
+.tts-table td:not(:first-child):not(.tts-us){color:#9b8f7d}
+/* colours */
+.tts-colours{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+.tts-colours a{color:inherit;text-decoration:none;display:block;background:#fff;border:1px solid var(--tt-line)}
+.tts-colours img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.tts-colours span{display:block;padding:12px;text-align:center;text-transform:uppercase;letter-spacing:.1em;font-size:13px;font-weight:700}
+/* spec dl */
+.tts-dl{display:grid;grid-template-columns:130px 1fr;margin:0 0 14px;font-size:15px}
+.tts-dl dt,.tts-dl dd{margin:0;padding:9px 0;border-bottom:1px solid var(--tt-line)}
+.tts-dl dt{font-weight:700;text-transform:uppercase;font-size:12px;letter-spacing:.1em;padding-top:12px}
+/* faq */
+.tts-faq details{border-bottom:1px solid var(--tt-line);padding:4px 0}
+.tts-faq summary{cursor:pointer;list-style:none;font-weight:700;padding:14px 30px 14px 0;position:relative}
+.tts-faq summary::-webkit-details-marker{display:none}
+.tts-faq summary:after{content:"+";position:absolute;right:4px;top:10px;font-size:22px;color:var(--tt-saddle)}
+.tts-faq details[open] summary:after{content:"–"}
+.tts-faq details p{margin:0 0 14px;opacity:.85}
+@media (max-width:900px){
+.tts-sec{padding:52px 0}
+.tts-cards{grid-template-columns:1fr 1fr}
+.tts-split{grid-template-columns:1fr;gap:26px}
+.tts-split--rev>:first-child{order:0}
+.tts-quad{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+.tts-specs__grid{grid-template-columns:1fr 1fr;row-gap:18px}
+.tts-specs__grid>div:nth-child(3){border-left:0}
+.tts-cards{grid-template-columns:1fr}
+.tts-trio{grid-template-columns:1fr 1fr 1fr;gap:8px}
+.tts-trio figcaption{font-size:12px}
+.tts-colours{gap:8px}
+.tts-hero{min-height:620px;align-items:flex-end;background-position:30% center}
+.tts-hero__shade{background:linear-gradient(180deg,rgba(20,18,15,0) 35%,rgba(20,18,15,.8) 75%)}
+.tts-hero__inner{padding-bottom:36px}
+.tts-dl{grid-template-columns:105px 1fr}
+}
+@media (max-width:600px){
+.tts-cards{grid-template-columns:1fr 1fr;gap:10px}
+.tts-card{padding:16px 14px}
+.tts-card h3{font-size:13px}
+.tts-card p{font-size:13.5px;line-height:1.5}
+.tts-table{font-size:13px}
+.tts-table td:first-child{width:46%}
+.tts-table th,.tts-table td{padding:11px 6px}
+.tts-table th{font-size:10px;letter-spacing:.04em}
+}
+</style>
+<div class="tts">
+<section class="tts-specs">
+<div class="tts-wrap tts-specs__grid">
+<div><span class="tts-k">Size</span><strong>27 × 23 × 7 cm</strong><small>10.6 × 9 × 2.8 in</small></div>
+<div><span class="tts-k">Capacity</span><strong>4.5 litres</strong><small>phone, wallet, keys &amp; more</small></div>
+<div><span class="tts-k">Weight</span><strong>0.6 kg</strong><small>1.3 lb, you'll forget it's on</small></div>
+<div><span class="tts-k">Carry</span><strong>Crossbody</strong><small>or over one shoulder</small></div>
+</div>
+</section>
+<section class="tts-hero" style="background-image:url('{{ 'sidney-01-hero.jpg' | file_url }}')">
+<div class="tts-hero__shade"></div>
+<div class="tts-wrap tts-hero__inner">
+<p class="tts-eyebrow tts-eyebrow--light">The Sidney</p>
+<h2>Phone. Wallet. Keys.<br>Hands free.</h2>
+<p>The small bag for the things you never leave without. Waxed cotton canvas, crazy horse leather and antique brass, sized like a hardback book and worn across the body, so your pockets stay flat and both hands stay free.</p>
+</div>
+</section>
+<section class="tts-sec">
+<div class="tts-wrap">
+<p class="tts-eyebrow">What you get</p>
+<h2 class="tts-h2">Small on the outside. Everything you need on the inside.</h2>
+<div class="tts-cards">
+<div class="tts-card"><span class="tts-num">01</span><h3>Small, but holds a lot</h3><p>4.5 litres fits a large phone, wallet, keys, glasses, earbuds and a passport, without the bulk of a backpack.</p></div>
+<div class="tts-card"><span class="tts-num">02</span><h3>Both hands free</h3><p>Worn across the body it sits at your hip and stays there. Coffee in one hand, the dog's lead in the other.</p></div>
+<div class="tts-card"><span class="tts-num">03</span><h3>Made for rain</h3><p>Waxed cotton canvas sheds drizzle and showers. Water beads up and rolls off instead of soaking in.</p></div>
+<div class="tts-card"><span class="tts-num">04</span><h3>Two layers of security</h3><p>A flap with a leather strap and brass buckle on top, and a metal zip underneath, so nothing falls out.</p></div>
+<div class="tts-card"><span class="tts-num">05</span><h3>Adjustable, detachable strap</h3><p>Wide woven strap on brass swivel clips. Lengthen it for crossbody, shorten it for the shoulder, or unclip it.</p></div>
+<div class="tts-card"><span class="tts-num">06</span><h3>Better with age</h3><p>The canvas softens and creases, the leather darkens with use. Year two looks better than day one.</p></div>
+</div>
+</div>
+</section>
+<section class="tts-sec tts-sec--alt">
+<div class="tts-wrap tts-split">
+<div class="tts-anno">
+<img src="{{ 'sidney-04-product.jpg' | file_url }}" alt="The Sidney sling bag in Khaki, front three-quarter view" loading="lazy">
+<span class="tts-dot" style="left:50%;top:6%">1</span>
+<span class="tts-dot" style="left:21%;top:40%">2</span>
+<span class="tts-dot" style="left:45%;top:40%">3</span>
+<span class="tts-dot" style="left:58%;top:67%">4</span>
+<span class="tts-dot" style="left:36%;top:62%">5</span>
+<span class="tts-dot" style="left:56%;top:88%">6</span>
+</div>
+<div>
+<p class="tts-eyebrow">Look closer</p>
+<h2 class="tts-h2">Every part has a job.</h2>
+<ol class="tts-list">
+<li><strong>Woven shoulder strap.</strong> Wide so it doesn't dig in, adjustable and detachable.</li>
+<li><strong>Brass swivel clips.</strong> They turn with you, so the strap never twists.</li>
+<li><strong>Leather-trimmed flap.</strong> Crazy horse leather edging that protects the opening.</li>
+<li><strong>Leather strap and brass buckle.</strong> Riveted, not glued.</li>
+<li><strong>Waxed cotton canvas.</strong> Water-repellent, tough and softer every month.</li>
+<li><strong>Dark reinforced base.</strong> Hides scuffs where a bag takes the most wear.</li>
+</ol>
+</div>
+</div>
+</section>
+<section class="tts-sec">
+<div class="tts-wrap">
+<p class="tts-eyebrow">Inside and out</p>
+<h2 class="tts-h2">A place for everything.</h2>
+<div class="tts-split tts-split--gap">
+<img class="tts-img" src="{{ 'sidney-02-inside.jpg' | file_url }}" alt="Inside the Sidney: phone, wallet and keys in the main compartment" loading="lazy">
+<div>
+<h3 class="tts-h3">Inside</h3>
+<ul class="tts-ticks">
+<li>Main compartment that closes with a metal zip</li>
+<li>Zip pocket inside for cards, cash and small things</li>
+<li>Slip pockets to keep your phone and keys apart</li>
+<li>Smooth polyester lining, easy to wipe clean</li>
+</ul>
+</div>
+</div>
+<div class="tts-split tts-split--gap tts-split--rev">
+<img class="tts-img" src="{{ 'sidney-06-zip.jpg' | file_url }}" alt="The zip under the flap of the Sidney" loading="lazy">
+<div>
+<h3 class="tts-h3">Outside</h3>
+<ul class="tts-ticks">
+<li>Front flap with a leather strap and brass buckle</li>
+<li>Zip under the flap, so it's closed even when the flap is open</li>
+<li>Front pocket for the thing you reach for most</li>
+<li>Brass D-rings and swivel clips on both sides</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="tts-sec tts-sec--dark">
+<div class="tts-wrap tts-split">
+<img class="tts-img" src="{{ 'sidney-03-flatlay.jpg' | file_url }}" alt="Everything that fits in the Sidney: phone, wallet, keys, glasses, passport, earbuds and a notebook" loading="lazy">
+<div>
+<p class="tts-eyebrow tts-eyebrow--light">What fits</p>
+<h2 class="tts-h2">About the size of a hardback book.</h2>
+<p>Big enough for your day, small enough to forget you're wearing it. On a normal day it carries:</p>
+<ul class="tts-ticks tts-ticks--light">
+<li>A large smartphone (up to 6.9")</li>
+<li>A full-size wallet</li>
+<li>Keys</li>
+<li>Glasses in their case</li>
+<li>Passport and boarding pass</li>
+<li>Earbuds, a pen and a small notebook</li>
+</ul>
+<p class="tts-note">It won't take a laptop or a tablet. If you need that, look at our messenger bags.</p>
+</div>
+</div>
+</section>
+<section class="tts-sec">
+<div class="tts-wrap">
+<p class="tts-eyebrow">A day with the Sidney</p>
+<h2 class="tts-h2">From the first coffee to the last train.</h2>
+<div class="tts-trio">
+<figure><img src="{{ 'sidney-09-cafe.jpg' | file_url }}" alt="Man taking his phone out of the Sidney at a café" loading="lazy"><figcaption>Morning coffee, phone in reach</figcaption></figure>
+<figure><img src="{{ 'sidney-10-station.jpg' | file_url }}" alt="Man at a train station with the Sidney and his passport" loading="lazy"><figcaption>Passport and ticket, no digging</figcaption></figure>
+<figure><img src="{{ 'sidney-11-dog.jpg' | file_url }}" alt="Man walking his dog wearing the Sidney" loading="lazy"><figcaption>Both hands for the dog</figcaption></figure>
+</div>
+</div>
+</section>
+<section class="tts-sec tts-sec--alt">
+<div class="tts-wrap tts-narrow">
+<p class="tts-eyebrow">Why not just use your pockets?</p>
+<h2 class="tts-h2">Your pockets weren't made for this.</h2>
+<div class="tts-table-wrap">
+<table class="tts-table">
+<thead><tr><th></th><th class="tts-us">The Sidney</th><th>Full pockets</th><th>A backpack</th></tr></thead>
+<tbody>
+<tr><td>Phone, wallet and keys in one place</td><td class="tts-us">✓</td><td>✗</td><td>✓</td></tr>
+<tr><td>Reach things without taking it off</td><td class="tts-us">✓</td><td>✓</td><td>✗</td></tr>
+<tr><td>Flat pockets, nothing digging in</td><td class="tts-us">✓</td><td>✗</td><td>✓</td></tr>
+<tr><td>Stays in front of you in crowds</td><td class="tts-us">✓</td><td>✓</td><td>✗</td></tr>
+<tr><td>Café chair, train seat, no fuss</td><td class="tts-us">✓</td><td>✓</td><td>✗</td></tr>
+<tr><td>Looks good with a coat</td><td class="tts-us">✓</td><td>✗</td><td>✗</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<section class="tts-sec">
+<div class="tts-wrap tts-split tts-split--rev">
+<img class="tts-img" src="{{ 'sidney-08-rain.jpg' | file_url }}" alt="Rain beading on the waxed canvas of the Sidney" loading="lazy">
+<div>
+<p class="tts-eyebrow">Waxed canvas</p>
+<h2 class="tts-h2">Rain rolls off. Character stays.</h2>
+<p>The cotton canvas is treated with wax, so a shower beads up and runs off instead of soaking through. It's water-repellent, not a dry bag: in a real downpour, give it a shake when you get in.</p>
+<p>Over time the wax creases where you touch it most and the crazy horse leather darkens and polishes. No two Sidneys age the same way, and that's the point.</p>
+<p class="tts-note">Care: brush off dry dirt, wipe with a damp cloth, never machine-wash. When the canvas looks dry, rub in a little fabric wax.</p>
+</div>
+</div>
+</section>
+<section class="tts-sec tts-sec--alt">
+<div class="tts-wrap">
+<p class="tts-eyebrow">In the details</p>
+<h2 class="tts-h2">The parts cheap bags get wrong.</h2>
+<div class="tts-quad">
+<figure><img src="{{ 'sidney-05-buckle.jpg' | file_url }}" alt="Leather strap and brass buckle" loading="lazy"><figcaption><strong>Riveted leather strap</strong>Crazy horse leather on an antique brass buckle.</figcaption></figure>
+<figure><img src="{{ 'sidney-06-zip.jpg' | file_url }}" alt="Metal zip under the flap" loading="lazy"><figcaption><strong>Metal zip</strong>Runs the full width under the flap.</figcaption></figure>
+<figure><img src="{{ 'sidney-07-clip.jpg' | file_url }}" alt="Brass swivel clip and D-ring" loading="lazy"><figcaption><strong>Brass swivel clips</strong>Metal hardware that turns with the strap.</figcaption></figure>
+<figure><img src="{{ 'sidney-08-rain.jpg' | file_url }}" alt="Waxed cotton canvas" loading="lazy"><figcaption><strong>Waxed cotton canvas</strong>Dense weave that sheds water.</figcaption></figure>
+</div>
+</div>
+</section>
+{%- liquid
+assign colour_opt = product.options_with_values | where: 'name', 'Colour' | first
+if colour_opt == blank
+assign colour_opt = product.options_with_values | where: 'name', 'Color' | first
+endif
+-%}
+{%- if colour_opt -%}
+<section class="tts-sec">
+<div class="tts-wrap">
+<p class="tts-eyebrow">{{ colour_opt.values.size }} colours</p>
+<h2 class="tts-h2">Pick the one that fits his coat.</h2>
+<div class="tts-colours">
+{%- for value in colour_opt.values -%}
+{%- assign v = product.variants | where: 'option1', value | first -%}
+{%- if v == blank -%}{%- assign v = product.variants | where: 'option2', value | first -%}{%- endif -%}
+{%- assign vimg = v.featured_image | default: product.featured_image -%}
+<a href="{{ v.url }}"><img src="{{ vimg | image_url: width: 700 }}" alt="{{ product.title | escape }} in {{ value | escape }}" loading="lazy"><span>{{ value }}</span></a>
+{%- endfor -%}
+</div>
+</div>
+</section>
+{%- endif -%}
+<section class="tts-sec">
+<div class="tts-wrap tts-split">
+<div>
+<p class="tts-eyebrow">Specifications</p>
+<h2 class="tts-h2">The Sidney, in numbers.</h2>
+<dl class="tts-dl">
+<dt>Type</dt><dd>Small crossbody sling bag</dd>
+<dt>Outer</dt><dd>Waxed cotton canvas</dd>
+<dt>Trim</dt><dd>Full-grain crazy horse leather</dd>
+<dt>Hardware</dt><dd>Antique brass buckle, D-rings and swivel clips</dd>
+<dt>Lining</dt><dd>Polyester</dd>
+<dt>Size</dt><dd>27 × 23 × 7 cm (10.6 × 9 × 2.8 in)</dd>
+<dt>Capacity</dt><dd>4.5 litres</dd>
+<dt>Weight</dt><dd>0.6 kg (1.3 lb)</dd>
+<dt>Closure</dt><dd>Flap with strap and buckle, metal zip underneath</dd>
+<dt>Inside</dt><dd>Main compartment, zip pocket, slip pockets</dd>
+<dt>Outside</dt><dd>Front pocket under the flap</dd>
+<dt>Strap</dt><dd>Woven, adjustable and detachable</dd>
+<dt>Colours</dt><dd>Khaki, Grey, Green Army</dd>
+</dl>
+<p class="tts-note">Natural leather has marks, creases and colour changes. They are part of the material, not flaws.</p>
+</div>
+<img class="tts-img" src="{{ 'sidney-04-product.jpg' | file_url }}" alt="The Sidney in Khaki" loading="lazy">
+</div>
+</section>
+<section class="tts-sec tts-sec--alt">
+<div class="tts-wrap tts-narrow">
+<p class="tts-eyebrow">Questions</p>
+<h2 class="tts-h2">Questions about the Sidney</h2>
+<div class="tts-faq">
+<details open><summary>Will my phone fit?</summary><p>Yes. Phones up to 6.9" fit in the main compartment with room for a wallet and keys next to them.</p></details>
+<details><summary>Is it waterproof?</summary><p>It's water-repellent. Waxed canvas handles rain and showers well, but it isn't a dry bag, so don't submerge it.</p></details>
+<details><summary>Can I wear it on the shoulder instead of across the body?</summary><p>Yes. The strap adjusts for both, and it unclips completely if you want to carry it by hand or swap straps.</p></details>
+<details><summary>Isn't a small bag a bit feminine?</summary><p>The Sidney is cut like a field satchel: square, flat, canvas and leather. It reads as something a man has carried for years, not a handbag.</p></details>
+<details><summary>Is it a good gift?</summary><p>It's an easy one to get right: small enough to hide, simple to wrap, one size for everyone, and something he'll actually use every day.</p></details>
+<details><summary>How do I look after it?</summary><p>Brush off dry dirt, wipe with a damp cloth and let it air-dry. Don't machine-wash it. Re-wax the canvas once or twice a year when it starts to look dry.</p></details>
+</div>
+</div>
+</section>
+<section class="tts-cta" style="background-image:url('{{ 'sidney-11-dog.jpg' | file_url }}')">
+<div class="tts-hero__shade"></div>
+<div class="tts-wrap tts-cta__inner">
+<h2>Empty pockets. Hands free.</h2>
+<p>Phone, wallet and keys in one place, and both hands back.</p>
+<a class="tts-btn" href="#tts-top" onclick="var f=document.querySelector('form[action*=\'/cart/add\']');(f||document.body).scrollIntoView({behavior:'smooth',block:'center'});return false;">Choose your colour</a>
+</div>
+</section>
+</div>
